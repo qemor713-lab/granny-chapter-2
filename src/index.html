@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Granny Chapter 2</title>
+    <style>
+        /* GAYA VISUAL GAME */
+        body { 
+            margin: 0; 
+            overflow: hidden; 
+            background: #000; 
+            font-family: 'Courier New', Courier, monospace; 
+            color: white; 
+            user-select: none; 
+        }
+        
+        /* === MENU UTAMA === */
+        #menu-ui {
+            position: fixed; 
+            width: 100%; 
+            height: 100%; 
+            top: 0; 
+            left: 0;
+            background: radial-gradient(circle, #200 0%, #000 100%);
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            justify-content: center;
+            z-index: 100; 
+            border: 10px solid #400; 
+            box-sizing: border-box;
+        }
+
+        h1 { 
+            font-size: 80px; 
+            text-transform: uppercase; 
+            margin: 0;
+            color: #8b0000; 
+            text-shadow: 3px 3px 0px #000, 0 0 25px #f00; 
+            position: relative;
+        }
+
+        /* Kesan 'Darah' pada Nama */
+        h1::before {
+            content: 'Granny Chapter 2';
+            position: absolute;
+            top: 5px;
+            left: 2px;
+            color: rgba(255, 0, 0, 0.3);
+            filter: blur(127px);
+            z-index: -1;
+        }
+
+        .btn-group { margin-top: 50px; }
+        
+        .btn {
+            display: block; 
+            width: 320px; 
+            padding: 18px; 
+            margin: 20px;
+            background: #111; 
+            color: #bbb; 
+            border: 2px solid #600;
+            font-size: 22px; 
+            cursor: pointer; 
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: 0.3s;
+        }
+
+        .btn:hover { 
+            background: #8b0000; 
+            color: white; 
+            border-color: #ff0000; 
+            box-shadow: 0 0 20px #f00;
+            transform: scale(1.05); 
+        }
+
+        /* === ELEMEN SEMASA BERMAIN === */
+        #game-ui { 
+            display: none; 
+        }
+
+        #gameCanvas { 
+            display: block; 
+            background: #050505; 
+        }
+        
+        /* Paparan Maklumat (HUD) */
+        #hud {
+            position: fixed; 
+            top: 25px; 
+            left: 25px;
+            background: rgba(0,0,0,0.8); 
+            padding: 15px; 
+            border-left: 5px solid #8b0000;
+            font-size: 20px; 
+            pointer-events: none;
+            letter-spacing: 1px;
+        }
+
+        /* Mesej Interaksi */
+        #interact-msg {
+            position: fixed; 
+            bottom: 25%; 
+            width: 100%; 
+            text-align: center;
+            color: #fff200; 
+            font-size: 28px; 
+            font-weight: bold;
+            display: none; 
+            pointer-events: none; 
+            text-shadow: 3px 3px 5px #000;
+            animation: blink 0.8s infinite;
+        }
+
+        @keyframes blink {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="menu-ui">
+        <h1>Granny Chapter 2</h1>
+        <h2>Version 2.0</h2>
+        <h2>Welcome to the granny Chapter 2</h2>
+        <div class="btn-group">
+            <button class="btn" onclick="startGame()">PLAY</button>
+            <button class="btn" onclick="showCheckpoint()">CHECK POINT</button>
+        </div>
+    </div>
+
+    <div id="game-ui">
+        <canvas id="gameCanvas"></canvas>
+        
+        <div id="hud">
+            POINTS: <span id="score-val" style="color: #0f0;">0</span><br>
+            STATUS: <span id="status-text" style="color: #ff0000;">CARI KUNCI</span>
+        </div>
+
+        <div id="interact-msg">TEKAN [E]</div>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
